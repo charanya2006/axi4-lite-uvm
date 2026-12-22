@@ -10,7 +10,7 @@
 // and writes to STATUS/VERSION return SLVERR without modifying storage.
 //=============================================================================
 module axi4_lite_regbank #(
-  parameter int ADDR_WIDTH = 5,
+  parameter int ADDR_WIDTH = 7,
   parameter int DATA_WIDTH = 32,
   parameter int NUM_REGS   = 8
 )(

@@ -15,7 +15,7 @@ class axi4_lite_coverage extends uvm_subscriber #(axi4_lite_txn);
 
     cp_reg_idx : coverpoint tr.addr[ADDR_WIDTH-1:2] {
       bins reg_hit[]  = {[0:NUM_REGS-1]};
-      bins oob_low     = {default};
+      bins oob_low    = default;
     }
 
     cp_unaligned : coverpoint tr.addr[1:0] {

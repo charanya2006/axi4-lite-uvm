@@ -12,7 +12,8 @@ import axi4_lite_pkg::*;
 module axi4_lite_tb_top;
 
   logic ACLK;
-  logic ARESETn;
+  logic init_reset_n;
+  wire  ARESETn = init_reset_n & axi_if.sw_reset_n;
 
   // 100 MHz clock
   initial ACLK = 0;
@@ -20,9 +21,9 @@ module axi4_lite_tb_top;
 
   // Active-low reset, held for the first 8 cycles
   initial begin
-    ARESETn = 1'b0;
+    init_reset_n = 1'b0;
     repeat (8) @(posedge ACLK);
-    ARESETn = 1'b1;
+    init_reset_n = 1'b1;
   end
 
   axi4_lite_if #(
@@ -42,15 +43,15 @@ module axi4_lite_tb_top;
   );
 
   initial begin
-    uvm_config_db#(virtual axi4_lite_if)::set(null, "*", "vif", axi_if);
-    uvm_config_db#(virtual axi4_lite_if.DRIVER)::set(null, "*", "vif", axi_if);
-    uvm_config_db#(virtual axi4_lite_if.MONITOR)::set(null, "*", "vif", axi_if);
+    uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH))::set(null, "*", "vif", axi_if);
+    uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).DRIVER)::set(null, "*", "vif", axi_if);
+    uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).MONITOR)::set(null, "*", "vif", axi_if);
     run_test("axi4_lite_smoke_test");
   end
 
   // Waveform dump for debug
   initial begin
-    $dumpfile("axi4_lite_tb.vcd");
+    $dumpfile("dump.vcd");
     $dumpvars(0, axi4_lite_tb_top);
   end
 

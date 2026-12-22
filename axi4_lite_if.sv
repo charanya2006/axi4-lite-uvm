@@ -3,7 +3,7 @@
 // AXI4-Lite interface: signal bundle + clocking blocks + protocol assertions
 //=============================================================================
 interface axi4_lite_if #(
-  parameter int ADDR_WIDTH = 5,
+  parameter int ADDR_WIDTH = 7,
   parameter int DATA_WIDTH = 32
 )(
   input logic ACLK,
@@ -12,30 +12,33 @@ interface axi4_lite_if #(
 
   // Write address channel
   logic [ADDR_WIDTH-1:0]   AWADDR;
-  logic                    AWVALID;
+  logic                    AWVALID = 1'b0;
   logic                    AWREADY;
 
   // Write data channel
   logic [DATA_WIDTH-1:0]   WDATA;
   logic [DATA_WIDTH/8-1:0] WSTRB;
-  logic                    WVALID;
+  logic                    WVALID = 1'b0;
   logic                    WREADY;
 
   // Write response channel
   logic [1:0]              BRESP;
   logic                    BVALID;
-  logic                    BREADY;
+  logic                    BREADY = 1'b0;
 
   // Read address channel
   logic [ADDR_WIDTH-1:0]   ARADDR;
-  logic                    ARVALID;
+  logic                    ARVALID = 1'b0;
   logic                    ARREADY;
 
   // Read data channel
   logic [DATA_WIDTH-1:0]   RDATA;
   logic [1:0]              RRESP;
   logic                    RVALID;
-  logic                    RREADY;
+  logic                    RREADY = 1'b0;
+
+  // Testbench mid-simulation reset request (active-low)
+  logic                    sw_reset_n = 1'b1;
 
   // AXI response encodings (AXI4-Lite only ever uses OKAY / SLVERR)
   localparam logic [1:0] RESP_OKAY   = 2'b00;
@@ -127,9 +130,9 @@ interface axi4_lite_if #(
   a_no_x_wvalid  : assert property (@(posedge ACLK) disable iff (!ARESETn) !$isunknown(WVALID));
   a_no_x_arvalid : assert property (@(posedge ACLK) disable iff (!ARESETn) !$isunknown(ARVALID));
 
-  // Rule: reset must deassert all VALID outputs from the master side
+  // Rule: reset must deassert all VALID outputs from both master and slave sides
   a_reset_clears_valids : assert property (
-    @(posedge ACLK) !ARESETn |-> (!AWVALID && !WVALID && !ARVALID)
+    @(posedge ACLK) !ARESETn |-> (!AWVALID && !WVALID && !ARVALID && !BVALID && !RVALID)
   ) else $error("[AXI_ASSERT] VALID asserted during reset");
 
 endinterface : axi4_lite_if

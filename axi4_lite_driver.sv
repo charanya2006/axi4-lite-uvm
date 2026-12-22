@@ -6,7 +6,7 @@
 class axi4_lite_driver extends uvm_driver #(axi4_lite_txn);
   `uvm_component_utils(axi4_lite_driver)
 
-  virtual axi4_lite_if.DRIVER vif;
+  virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).DRIVER vif;
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -14,11 +14,12 @@ class axi4_lite_driver extends uvm_driver #(axi4_lite_txn);
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    if (!uvm_config_db#(virtual axi4_lite_if.DRIVER)::get(this, "", "vif", vif))
+    if (!uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).DRIVER)::get(this, "", "vif", vif))
       `uvm_fatal("DRV", "No virtual interface set for driver.vif")
   endfunction
 
   task run_phase(uvm_phase phase);
+    bit item_in_flight = 1'b0;
     forever begin
       reset_signals();
       wait (vif.ARESETn === 1'b1);
@@ -27,8 +28,10 @@ class axi4_lite_driver extends uvm_driver #(axi4_lite_txn);
           forever begin
             axi4_lite_txn req;
             seq_item_port.get_next_item(req);
+            item_in_flight = 1'b1;
             if (req.kind == AXI_WRITE) drive_write(req);
             else                       drive_read(req);
+            item_in_flight = 1'b0;
             seq_item_port.item_done();
           end
         end
@@ -38,6 +41,10 @@ class axi4_lite_driver extends uvm_driver #(axi4_lite_txn);
         end
       join_any
       disable fork;
+      if (item_in_flight) begin
+        item_in_flight = 1'b0;
+        seq_item_port.item_done();
+      end
     end
   endtask
 

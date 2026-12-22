@@ -6,7 +6,7 @@
 class axi4_lite_monitor extends uvm_monitor;
   `uvm_component_utils(axi4_lite_monitor)
 
-  virtual axi4_lite_if.MONITOR vif;
+  virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).MONITOR vif;
   uvm_analysis_port #(axi4_lite_txn) ap;
 
   function new(string name, uvm_component parent);
@@ -16,7 +16,7 @@ class axi4_lite_monitor extends uvm_monitor;
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    if (!uvm_config_db#(virtual axi4_lite_if.MONITOR)::get(this, "", "vif", vif))
+    if (!uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH).MONITOR)::get(this, "", "vif", vif))
       `uvm_fatal("MON", "No virtual interface set for monitor.vif")
   endfunction
 

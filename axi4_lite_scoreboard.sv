@@ -9,7 +9,7 @@ class axi4_lite_scoreboard extends uvm_scoreboard;
 
   uvm_analysis_imp #(axi4_lite_txn, axi4_lite_scoreboard) item_export;
 
-  virtual axi4_lite_if vif;
+  virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH) vif;
   bit [DATA_WIDTH-1:0] ref_regs [NUM_REGS];
 
   int unsigned match_cnt, mismatch_cnt;
@@ -22,7 +22,7 @@ class axi4_lite_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     foreach (ref_regs[i]) ref_regs[i] = '0;
-    void'(uvm_config_db#(virtual axi4_lite_if)::get(this, "", "vif", vif));
+    void'(uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH))::get(this, "", "vif", vif));
   endfunction
 
   task run_phase(uvm_phase phase);

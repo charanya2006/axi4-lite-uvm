@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-sim_axi4_lite.py — Cycle-accurate AXI4-Lite UVM Simulation Runner & VCD Generator
-Simulates the exact DUT (axi4_lite_regbank) and UVM Testbench environment,
-verifying protocol assertions, functional coverage, scoreboard matching,
-and generating a valid IEEE 1364 VCD waveform dump.
+sim_axi4_lite.py — Standalone Python Behavioral / Cycle-Accurate Model
+NOTE: This is a Python behavioral model of the AXI4-Lite register bank and
+test scenarios, NOT a SystemVerilog/UVM simulator. Its coverage percentage
+uses a simplified Python bin formula and must not be reported as UVM
+simulator coverage. Use a UVM 1.2 simulator (Riviera-PRO, Questa, VCS, or
+Xcelium) on the *.sv files for actual RTL/UVM verification results.
 """
 
 import sys

@@ -5,7 +5,7 @@ class axi4_lite_base_test extends uvm_test;
   `uvm_component_utils(axi4_lite_base_test)
 
   axi4_lite_env env;
-  virtual axi4_lite_if vif; // unrestricted handle, used only to wait for reset
+  virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH) vif; // unrestricted handle, used only to wait for reset
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -14,7 +14,7 @@ class axi4_lite_base_test extends uvm_test;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     env = axi4_lite_env::type_id::create("env", this);
-    if (!uvm_config_db#(virtual axi4_lite_if)::get(this, "", "vif", vif))
+    if (!uvm_config_db#(virtual axi4_lite_if #(ADDR_WIDTH, DATA_WIDTH))::get(this, "", "vif", vif))
       `uvm_fatal("TEST", "No virtual interface set for test.vif")
   endfunction
 
@@ -99,13 +99,13 @@ class axi4_lite_reset_test extends axi4_lite_base_test;
 
     repeat (3) @(posedge vif.ACLK);
     `uvm_info("RESET_TEST", "Asserting mid-test reset pulse", UVM_LOW)
-    force vif.ARESETn = 1'b0;
+    vif.sw_reset_n = 1'b0;
     repeat (5) @(posedge vif.ACLK);
-    release vif.ARESETn;
-    wait (vif.ARESETn === 1'b1);
-    @(posedge vif.ACLK);
     disable fork;
     env.agent.sequencer.stop_sequences();
+    vif.sw_reset_n = 1'b1;
+    wait (vif.ARESETn === 1'b1);
+    @(posedge vif.ACLK);
 
     wr_rd = axi4_lite_wr_rd_seq::type_id::create("wr_rd_post_reset");
     wr_rd.start(env.agent.sequencer);
