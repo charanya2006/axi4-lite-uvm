@@ -1,0 +1,179 @@
+[2026-12-22 09:13:36 UTC] qrun -batch -access=rw+/. -uvmhome uvm-1.2 '-timescale' '1ns/1ns' -mfcu design.sv testbench.sv '-voptargs=+acc=npr' '+UVM_TESTNAME=axi4_lite_reset_test'  -do  " run -all; exit"  
+QuestaSim-64 qrun 2025.2 Utility 2025.05 May 31 2025
+Start time: 04:13:36 on Dec 22,2026
+qrun -batch -access=rw+/. -uvmhome uvm-1.2 -timescale 1ns/1ns -mfcu design.sv testbench.sv -voptargs="+acc=npr" "+UVM_TESTNAME=axi4_lite_reset_test" -do " run -all; exit" 
+** Note: (qrun-220) 'modelsim.ini' is used as the ini file.
+Creating library 'qrun.out/work'.
+Mapping library 'mtiUvm' to 'qrun.out/work'.
+** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+QuestaSim-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 04:13:36 on Dec 22,2026
+vlog -timescale 1ns/1ns -mfcu -ccflags "-Wno-missing-declarations" -ccflags "-Wno-maybe-uninitialized" -ccflags "-Wno-return-type" -ccflags "-DQUESTA" /usr/share/questa/questasim/verilog_src/uvm-1.2/src/dpi/uvm_dpi.cc /usr/share/questa/questasim/verilog_src/uvm-1.2/src/uvm_pkg.sv /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv design.sv testbench.sv -work qrun.out/work "+incdir+/usr/share/questa/questasim/verilog_src/uvm-1.2/src" -statslog qrun.out/stats_log -csession=incr 
+** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+-- Compiling package uvm_pkg (uvm-1.2 Built-in)
+-- Compiling package questa_uvm_pkg
+-- Importing package uvm_pkg (uvm-1.2 Built-in)
+-- Compiling interface axi4_lite_if
+-- Compiling module axi4_lite_regbank
+-- Compiling package axi4_lite_pkg
+-- Compiling package uvm_pkg_sv_unit
+-- Importing package uvm_pkg (uvm-1.2 Built-in)
+-- Importing package axi4_lite_pkg
+-- Compiling module axi4_lite_tb_top
+
+Top level modules:
+	axi4_lite_tb_top
+** Note: (vlog-7082) For C/C++ auto compile, choosing compiler /usr/bin/g++ set from the PATH environment variable.
+-- Compiling DPI/PLI C++ file /usr/share/questa/questasim/verilog_src/uvm-1.2/src/dpi/uvm_dpi.cc
+End time: 04:13:39 on Dec 22,2026, Elapsed time: 0:00:03
+Errors: 0, Warnings: 0
+QuestaSim-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+Start time: 04:13:39 on Dec 22,2026
+vopt -access=rw+/. -timescale 1ns/1ns -mfcu "+acc=npr" -findtoplevels qrun.out/work+2+ -work qrun.out/work -statslog qrun.out/stats_log -csession=incr -o qrun_opt -csessionid=3 
+** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+
+Top level modules:
+	axi4_lite_tb_top
+
+Analyzing design...
+-- Loading module axi4_lite_tb_top
+-- Loading package questa_uvm_pkg
+-- Loading interface axi4_lite_if
+-- Loading module axi4_lite_regbank
+Optimizing 8 design-units (inlining 0/3 module instances):
+-- Optimizing package uvm_pkg (uvm-1.2 Built-in)(fast)
+-- Optimizing package questa_uvm_pkg(fast)
+-- Optimizing package axi4_lite_pkg(fast)
+-- Optimizing package uvm_pkg_sv_unit(fast)
+-- Optimizing interface axi4_lite_if(fast__2)
+-- Optimizing module axi4_lite_regbank(fast)
+-- Optimizing module axi4_lite_tb_top(fast)
+-- Optimizing interface axi4_lite_if(fast)
+Optimized design name is qrun_opt
+End time: 04:13:46 on Dec 22,2026, Elapsed time: 0:00:07
+Errors: 0, Warnings: 1
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -batch "+UVM_TESTNAME=axi4_lite_reset_test" -lib qrun.out/work -do " run -all; exit" -statslog qrun.out/stats_log qrun_opt -appendlog -l qrun.log 
+# Start time: 04:13:46 on Dec 22,2026
+# Loading /tmp/root@3e6b9510d62a_dpi_34/linux_x86_64_gcc-11/export_tramp.so
+# //  Questa Sim-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.axi4_lite_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.axi4_lite_pkg(fast)
+# Loading work.uvm_pkg_sv_unit(fast)
+# Loading work.questa_uvm_pkg(fast)
+# Loading work.axi4_lite_tb_top(fast)
+# Loading work.axi4_lite_if(fast__2)
+# Loading work.axi4_lite_regbank(fast)
+# ** Note: (vsim-7082) For C/C++ auto compile, choosing compiler /usr/bin/g++ set from the PATH environment variable.
+# Compiling /tmp/root@3e6b9510d62a_dpi_34/linux_x86_64_gcc-11/exportwrapper.c
+# Loading /tmp/root@3e6b9510d62a_dpi_34/linux_x86_64_gcc-11/vsim_auto_compile.so
+# 
+# run -all
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test axi4_lite_reset_test...
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(579) @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               axi4_lite_reset_test    -     @368 
+#   env                      axi4_lite_env           -     @380 
+#     agent                  axi4_lite_agent         -     @389 
+#       ap                   uvm_analysis_port       -     @449 
+#       driver               axi4_lite_driver        -     @458 
+#         rsp_port           uvm_analysis_port       -     @475 
+#         seq_item_port      uvm_seq_item_pull_port  -     @466 
+#       monitor              axi4_lite_monitor       -     @432 
+#         ap                 uvm_analysis_port       -     @440 
+#       sequencer            uvm_sequencer           -     @484 
+#         rsp_export         uvm_analysis_export     -     @492 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @598 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     coverage               axi4_lite_coverage      -     @414 
+#       analysis_imp         uvm_analysis_imp        -     @422 
+#     scoreboard             axi4_lite_scoreboard    -     @397 
+#       item_export          uvm_analysis_imp        -     @405 
+# --------------------------------------------------------------
+# 
+# UVM_INFO testbench.sv(741) @ 115000: uvm_test_top [RESET_TEST] Asserting mid-test reset pulse
+# ** Error: [AXI_ASSERT] VALID asserted during reset
+#    Time: 125 ns Started: 125 ns  Scope: axi4_lite_tb_top.axi_if.a_reset_clears_valids File: design.sv Line: 136
+# ** Error: [AXI_ASSERT] VALID asserted during reset
+#    Time: 135 ns Started: 135 ns  Scope: axi4_lite_tb_top.axi_if.a_reset_clears_valids File: design.sv Line: 136
+# ** Error: [AXI_ASSERT] VALID asserted during reset
+#    Time: 145 ns Started: 145 ns  Scope: axi4_lite_tb_top.axi_if.a_reset_clears_valids File: design.sv Line: 136
+# ** Error: [AXI_ASSERT] VALID asserted during reset
+#    Time: 155 ns Started: 155 ns  Scope: axi4_lite_tb_top.axi_if.a_reset_clears_valids File: design.sv Line: 136
+# UVM_INFO @ 165000: uvm_test_top.env.agent.sequencer [uvm_test_top.env.agent.sequencer] Sequences stopped.  Removing request from sequencer fifo
+# ** Error: [AXI_ASSERT] VALID asserted during reset
+#    Time: 165 ns Started: 165 ns  Scope: axi4_lite_tb_top.axi_if.a_reset_clears_valids File: design.sv Line: 136
+# UVM_FATAL @ 205000: uvm_test_top.env.agent.sequencer [uvm_test_top.env.agent.sequencer] Item_done() called with no outstanding requests. Each call to item_done() must be paired with a previous call to get_next_item().
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 205000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :    7
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    1
+# ** Report counts by id
+# [Questa UVM]     2
+# [RESET_TEST]     1
+# [RNTST]     1
+# [UVM/RELNOTES]     1
+# [UVMTOP]     1
+# [uvm_test_top.env.agent.sequencer]     2
+# 
+# ** Note: $finish    : /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 205 ns  Iteration: 3  Region: /axi4_lite_pkg::axi4_lite_driver::run_phase
+# End time: 04:13:48 on Dec 22,2026, Elapsed time: 0:00:02
+# Errors: 5, Warnings: 0
+End time: 04:13:48 on Dec 22,2026, Elapsed time: 0:00:12
+*** Summary *********************************************
+    qrun: Errors:   0, Warnings:   0
+    vlog: Errors:   0, Warnings:   0
+    vopt: Errors:   0, Warnings:   1
+    vsim: Errors:   5, Warnings:   0
+  Totals: Errors:   5, Warnings:   1
+Done
