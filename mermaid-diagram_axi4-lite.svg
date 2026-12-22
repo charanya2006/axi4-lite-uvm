@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 627.192 1095.7" width="627.192" height="1095.7" style="--bg:#1F1F1F;--fg:#CCCCCC;--line:#CCCCCC;--accent:#0078D4;--muted:#CCCCCCCC;--surface:#181818;--border:#CCCCCC;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="UVM_ENV" data-label="UVM Environment (axi4_lite_env)">
+  <rect x="83.69050000000001" y="470.20000000000005" width="503.50149999999996" height="559.5" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="83.69050000000001" y="470.20000000000005" width="503.50149999999996" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="95.69050000000001" y="484.20000000000005" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">UVM Environment (axi4_lite_env)</text>
+<g class="subgraph" data-id="AGENT" data-label="AXI4-Lite Agent (axi4_lite_agent)">
+  <rect x="190.17200000000003" y="520.2" width="381.02" height="317.40000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="190.17200000000003" y="520.2" width="381.02" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="202.17200000000003" y="534.2" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">AXI4-Lite Agent (axi4_lite_agent)</text>
+</g>
+</g>
+<g class="subgraph" data-id="HW_DOMAIN" data-label="Hardware Domain">
+  <rect x="72.5" y="58" width="267.83325" height="283.90000000000003" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="72.5" y="58" width="267.83325" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="84.5" y="72" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Hardware Domain</text>
+</g>
+<polyline class="edge" data-from="MON" data-to="SCB" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Analysis Port (axi4_lite_txn)" points="221.58416666666665,147.8 221.58416666666665,385.40000000000003 295.88,385.40000000000003 295.88,489.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MON" data-to="COV" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Analysis Port (axi4_lite_txn)" points="172.03283333333331,147.8 172.03283333333331,385.40000000000003 97.73700000000001,385.40000000000003 97.737,489.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DRV" data-to="IF" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="drv_cb" points="469.009,821.6000000000001 469.009,855.6000000000001 510.6406666666667,855.6000000000001 510.6406666666667,1047.7 62.5,1047.7 62.5,40 229.99925,40 229.99925000000002,102" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="IF" data-to="MON" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="mon_cb" points="261.44391666666667,155.8 261.44391666666667,167.8 280.499,167.8 280.499,564.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SEQ" data-to="SQR" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="469.009,618 469.009,666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SQR" data-to="DRV" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="469.009,719.8000000000001 469.009,767.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="IF" data-to="DUT" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="axi_if.SLAVE" points="198.55458333333334,155.8 198.55458333333334,167.8 179.49949999999998,167.8 179.49949999999998,272.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<g class="edge-label" data-from="MON" data-to="SCB" data-label="Analysis Port (axi4_lite_txn)">
+  <rect x="221.38000000000005" y="416.4000000000001" width="148.33" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="295.5450000000001" y="431.55000000000007" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Analysis Port (axi4_lite_txn)</text>
+</g>
+<g class="edge-label" data-from="MON" data-to="COV" data-label="Analysis Port (axi4_lite_txn)">
+  <rect x="23.23700000000001" y="416.4000000000001" width="148.33" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="97.40200000000002" y="431.55000000000007" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Analysis Port (axi4_lite_txn)</text>
+</g>
+<g class="edge-label" data-from="DRV" data-to="IF" data-label="drv_cb">
+  <rect x="36" y="390.90000000000003" width="52.102" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="62.051" y="406.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">drv_cb</text>
+</g>
+<g class="edge-label" data-from="IF" data-to="MON" data-label="mon_cb">
+  <rect x="252.999" y="390.90000000000003" width="54.478" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="280.238" y="406.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">mon_cb</text>
+</g>
+<g class="edge-label" data-from="IF" data-to="DUT" data-label="axi_if.SLAVE">
+  <rect x="138.9995" y="198.8" width="80.614" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="179.3065" y="213.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">axi_if.SLAVE</text>
+</g>
+<g class="node" data-id="SCB" data-label="Scoreboard
+(axi4_lite_scoreboard)" data-shape="rectangle">
+  <rect x="291.1645" y="959.9000000000001" width="176.81199999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="379.5705" y="986.8000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="379.5705" dy="-3.9000000000000012">Scoreboard</tspan><tspan x="379.5705" dy="16.900000000000002">(axi4_lite_scoreboard)</tspan></text>
+</g>
+<g class="node" data-id="COV" data-label="Coverage Collector
+(axi4_lite_coverage)" data-shape="rectangle">
+  <rect x="99.69050000000001" y="959.9000000000001" width="163.474" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="181.4275" y="986.8000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="181.4275" dy="-3.9000000000000012">Coverage Collector</tspan><tspan x="181.4275" dy="16.900000000000002">(axi4_lite_coverage)</tspan></text>
+</g>
+<g class="node" data-id="SEQ" data-label="Sequences
+(axi4_lite_sequences)" data-shape="rectangle">
+  <rect x="382.826" y="564.2" width="172.36599999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="469.009" y="591.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="469.009" dy="-3.9000000000000012">Sequences</tspan><tspan x="469.009" dy="16.900000000000002">(axi4_lite_sequences)</tspan></text>
+</g>
+<g class="node" data-id="SQR" data-label="Sequencer
+(axi4_lite_sequencer)" data-shape="rectangle">
+  <rect x="383.567" y="666" width="170.884" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="469.009" y="692.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="469.009" dy="-3.9000000000000012">Sequencer</tspan><tspan x="469.009" dy="16.900000000000002">(axi4_lite_sequencer)</tspan></text>
+</g>
+<g class="node" data-id="DRV" data-label="Driver
+(axi4_lite_driver)" data-shape="rectangle">
+  <rect x="397.646" y="767.8000000000001" width="142.726" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="469.009" y="794.7" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="469.009" dy="-3.9000000000000012">Driver</tspan><tspan x="469.009" dy="16.900000000000002">(axi4_lite_driver)</tspan></text>
+</g>
+<g class="node" data-id="MON" data-label="Monitor
+(axi4_lite_monitor)" data-shape="rectangle">
+  <rect x="206.17200000000003" y="564.2" width="148.654" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="280.499" y="591.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="280.499" dy="-3.9000000000000012">Monitor</tspan><tspan x="280.499" dy="16.900000000000002">(axi4_lite_monitor)</tspan></text>
+</g>
+<g class="node" data-id="IF" data-label="AXI4-Lite Interface + SVA
+(axi4_lite_if)" data-shape="rectangle">
+  <rect x="135.66525000000001" y="102" width="188.668" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.99925000000002" y="128.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="229.99925000000002" dy="-3.9000000000000012">AXI4-Lite Interface + SVA</tspan><tspan x="229.99925000000002" dy="16.900000000000002">(axi4_lite_if)</tspan></text>
+</g>
+<g class="node" data-id="DUT" data-label="AXI4-Lite Register Bank
+(axi4_lite_regbank)" data-shape="rectangle">
+  <rect x="88.5" y="272.1" width="181.999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="179.4995" y="299" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="179.4995" dy="-3.9000000000000012">AXI4-Lite Register Bank</tspan><tspan x="179.4995" dy="16.900000000000002">(axi4_lite_regbank)</tspan></text>
+</g>
+</svg>
